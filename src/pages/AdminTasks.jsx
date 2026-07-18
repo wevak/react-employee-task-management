@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { Form, Modal } from "react-bootstrap";
+import { Button, Form, Modal } from "react-bootstrap";
 
 function AdminTasks() {
 	const [tasksList, setTasksList] = useState([]);
@@ -45,6 +45,48 @@ function AdminTasks() {
     // setProductEditToggle(false);
     // setProduct({ name: "", categoryId: "", imgName: "", weight: "", price: "" });
   }
+
+	const [task, setTask] = useState({ title: "", description: "", status: "", assignedEmployee: "", createdBy: "" });
+	const handleTaskDetails = e => {
+    setTask({ ...task, [e.target.name]: e.target.value });
+  }
+
+	/*
+	* Task Save Logic
+	*/
+	const handleTaskSave = async () => {
+		
+		const token = localStorage.getItem("token");
+		const { data } = await axios.post(`http://localhost:8080/api/admin/task-add`, {
+			...task,
+		}, {
+			headers: { 
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`
+			}
+		})
+		handleModalClose();
+		getTasks();
+	}
+
+	/*
+  * Task Edit Logic
+  */
+  const [taskEditToggle, setTaskEditToggle] = useState(false);
+
+	const handleTaskEditSubmit = async () => {
+		const token = localStorage.getItem("token");
+		const { data } = await axios.put(`http://localhost:8080/api/employee/task-updation/${task.id}`, {
+			...task
+		}, {
+			headers: { 
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`
+			}
+		});
+		handleModalClose();
+		getTasks();
+	}
 
 	return (
 		<>
@@ -101,6 +143,73 @@ function AdminTasks() {
           </div>
         </div>
       </div>
+			<Modal show={modalShow} onHide={handleModalClose}>
+        <Modal.Header closeButton>
+          <Modal.Title>New Task</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+              <Form.Label>Title</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder=""
+                autoFocus
+                value={task.title}
+                name="title"
+                onChange={e => handleTaskDetails(e)}
+              />
+              <Form.Label>Description</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder=""
+                value={task.description}
+                name="description"
+                onChange={e => handleTaskDetails(e)}
+              />
+              <Form.Label>Status</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder=""
+                value={task.status}
+                name="status"
+                onChange={e => handleTaskDetails(e)}
+              />
+							<Form.Label>Assigned Employee</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder=""
+                value={task.assignedEmployee}
+                name="assignedEmployee"
+                onChange={e => handleTaskDetails(e)}
+              />
+							<Form.Label>Created By</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder=""
+                value={task.createdBy}
+                name="createdBy"
+                onChange={e => handleTaskDetails(e)}
+              />
+            </Form.Group>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleModalClose}>
+            Close
+          </Button>
+          {
+            taskEditToggle ?
+            <Button variant="primary" onClick={handleTaskEditSubmit}>
+              Update Changes
+            </Button> 
+            :
+            <Button variant="primary" onClick={handleTaskSave}>
+              Save Changes
+            </Button>
+          }          
+        </Modal.Footer>
+      </Modal>
 		</>
 	);
 }

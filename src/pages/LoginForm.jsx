@@ -25,7 +25,7 @@ const LoginForm = () => {
       if(response.data.role === "ROLE_ADMIN") {
         navigate("/admin/dashboard");
       } else if(response.data.role === "ROLE_EMPLOYEE") {
-        navigate("/customer/dashboard");
+        navigate("/employee/my-tasks");
       }
     } catch (error) {
       console.error("Login failed:", error.response ? error.response.data : error.message);

@@ -37,8 +37,6 @@ function AdminEmployees() {
 
 	const handleModalClose = () => {
     setModalShow(false);
-    // setProductEditToggle(false);
-    // setProduct({ name: "", categoryId: "", imgName: "", weight: "", price: "" });
   }
 
   const [employee, setEmployee] = useState({ username: "", email: "", password: "" });
