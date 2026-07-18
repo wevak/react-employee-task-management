@@ -1,5 +1,7 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 
+import "./AdminLayout.css"
+
 function AdminLayout() {
     const navigate = useNavigate();
   const location = useLocation();
@@ -26,14 +28,14 @@ function AdminLayout() {
                   Dashboard
                 </Link>
               </li>
-              <li className={`nav-item ${isActive("/categories") && "bg-primary"}`}>
-                <Link to="/admin/categories" className="nav-link text-white opacity-75 hover-opacity-100">
-                  Categories
+              <li className={`nav-item ${isActive("/employees") && "bg-primary"}`}>
+                <Link to="/admin/employees" className="nav-link text-white opacity-75 hover-opacity-100">
+                  Employees
                 </Link>
               </li>
-              <li className={`nav-item ${isActive("/products") && "bg-primary"}`}>
-                <Link to="/admin/products" className="nav-link text-white opacity-75 hover-opacity-100">
-                  Products
+              <li className={`nav-item ${isActive("/tasks") && "bg-primary"}`}>
+                <Link to="/admin/tasks" className="nav-link text-white opacity-75 hover-opacity-100">
+                  Tasks
                 </Link>
               </li>
             </ul>
