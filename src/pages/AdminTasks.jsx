@@ -25,10 +25,6 @@ function AdminTasks() {
     setModalShow(true);
   }
 
-	const handleEmployeeEdit = () => {
-
-	}
-
 	const handleTaskDeletion = async id => {
     const token = localStorage.getItem("token");
 
@@ -59,6 +55,8 @@ function AdminTasks() {
 		const token = localStorage.getItem("token");
 		const { data } = await axios.post(`http://localhost:8080/api/admin/task-add`, {
 			...task,
+      assignedEmployee: { id: task.assignedEmployee },
+      createdBy: { id: task.createdBy }
 		}, {
 			headers: { 
 				"Content-Type": "application/json",
@@ -74,10 +72,18 @@ function AdminTasks() {
   */
   const [taskEditToggle, setTaskEditToggle] = useState(false);
 
+  const handleTaskEdit = task => {
+    setTask({...task, assignedEmployee: "", createdBy: "" });
+    setTaskEditToggle(true);
+    handleModalShow();
+	}
+
 	const handleTaskEditSubmit = async () => {
 		const token = localStorage.getItem("token");
 		const { data } = await axios.put(`http://localhost:8080/api/employee/task-updation/${task.id}`, {
-			...task
+			...task,
+      assignedEmployee: { id: task.assignedEmployee },
+      createdBy: { id: task.createdBy }
 		}, {
 			headers: { 
 				"Content-Type": "application/json",
@@ -133,7 +139,7 @@ function AdminTasks() {
                       <div className="fw-bold">{task.createdBy?.username}</div>
                     </td>
                     <td className="text-center">
-                      <button onClick={() => handleEmployeeEdit(task)} className="btn btn-sm btn-outline-primary me-2">Edit</button>
+                      <button onClick={() => handleTaskEdit(task)} className="btn btn-sm btn-outline-primary me-2">Edit</button>
                       <button onClick={() => handleTaskDeletion(task.id)} className="btn btn-sm btn-outline-danger">Delete</button>
                     </td>
                   </tr>
